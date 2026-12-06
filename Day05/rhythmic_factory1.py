@@ -8,7 +8,7 @@ def parse_operation(operation_string):
     print(stripped)
 
     if stripped == 'bksp':
-        return lambda x: x if x == "" else x[:-1]
+        return lambda x: "0" if len(x) < 2 else x[:-1]
 
     if stripped == 'oct':
         return lambda x: x if x == "" else oct(int(x))[2:]
@@ -23,11 +23,11 @@ def parse_operation(operation_string):
     
     if stripped.startswith('*'):
         broj = int(stripped[1:])
-        return lambda x: x if x == "" else str(int(x) * broj)
+        return lambda x: str(int(x) * broj)
 
     if stripped.startswith('/'):
         broj = int(stripped[1:])
-        return lambda x: x if x == "" else str(int(x) // broj)
+        return lambda x: str(int(x) // broj)
     
     return lambda x: x
 
